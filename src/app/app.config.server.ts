@@ -1,14 +1,16 @@
-import { mergeApplicationConfig, ApplicationConfig } from '@angular/core';
-import { provideServerRendering } from '@angular/platform-server';
-import { provideServerRoutesConfig } from '@angular/ssr';
-import { appConfig } from './app.config';
-import { serverRoutes } from './app.routes.server';
+import { ApplicationConfig } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { routes } from './app.routes';
 
-const serverConfig: ApplicationConfig = {
+import { provideHttpClient, withFetch } from '@angular/common/http';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { provideToastr } from 'ngx-toastr';
+
+export const appConfig: ApplicationConfig = {
   providers: [
-    provideServerRendering(),
-    provideServerRoutesConfig(serverRoutes)
-  ]
+    provideRouter(routes),
+    provideHttpClient(withFetch()),
+    provideNoopAnimations(), // 👈 servidor: sin animaciones reales
+    provideToastr(),         // 👈 registra Toastr en el servidor (evita NullInjector)
+  ],
 };
-
-export const config = mergeApplicationConfig(appConfig, serverConfig);
